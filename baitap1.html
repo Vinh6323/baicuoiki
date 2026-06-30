@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 1 - Danh sách sản phẩm</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/products.js" defer></script>
+
+</head>
+<body>
+
+<header>
+    <h1>BÀI THỰC HÀNH 1</h1>
+    <h2>Danh sách sản phẩm và tìm kiếm</h2>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="lythuyet.html">Lý thuyết</a></li>
+        <li><a href="baitap1.html" class="active">Bài 1</a></li>
+        <li><a href="baitap2.html">Bài 2</a></li>
+        <li><a href="baitap3.html">Bài 3</a></li>
+        <li><a href="baitap18.html">Bài tập 18</a></li>
+        <li><a href="baitap19.html">Bài tập 19</a></li>
+        <li><a href="diemdanh.html">Điểm danh</a></li>
+    </ul>
+</nav>
+
+<main class="container">
+
+<section class="card">
+
+<h2>Danh sách sản phẩm</h2>
+
+<p>
+Nhập tên sản phẩm để tìm kiếm (không phân biệt chữ hoa, chữ thường).
+</p>
+
+<div class="search-box">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Nhập tên sản phẩm...">
+
+<button id="searchBtn">
+Tìm kiếm
+</button>
+
+<button id="resetBtn">
+Hiển thị tất cả
+</button>
+
+</div>
+
+<p id="message" class="message"></p>
+
+<div id="productList" class="product-grid">
+
+<!-- JavaScript sẽ sinh sản phẩm tại đây -->
+
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>Yêu cầu đề bài đã thực hiện</h2>
+
+<ul>
+
+<li>Hiển thị ít nhất 5 sản phẩm từ mảng JavaScript.</li>
+
+<li>Tìm kiếm theo tên sản phẩm.</li>
+
+<li>Không phân biệt chữ hoa và chữ thường.</li>
+
+<li>Nếu không tìm thấy sẽ hiển thị thông báo.</li>
+
+<li>Responsive bằng CSS Grid.</li>
+
+<li>Dữ liệu được hiển thị bằng JavaScript.</li>
+
+</ul>
+
+</section>
+
+<section class="card">
+
+<h2>Giải thích logic tư duy</h2>
+
+<h3>1. Xử lý tìm kiếm</h3>
+
+<p>
+
+Người dùng nhập tên sản phẩm.
+
+JavaScript chuyển chuỗi nhập về chữ thường bằng:
+
+</p>
+
+<pre>
+toLowerCase()
+</pre>
+
+<p>
+
+Sau đó so sánh với tên từng sản phẩm trong mảng.
+
+</p>
+
+<h3>2. Tránh lỗi Injection</h3>
+
+<p>
+
+Không sử dụng dữ liệu người dùng để chèn trực tiếp vào
+<code>innerHTML</code>.
+
+Thay vào đó dùng:
+
+</p>
+
+<pre>
+textContent
+</pre>
+
+<p>
+
+để tránh nguy cơ Cross Site Scripting (XSS).
+
+</p>
+
+<h3>3. Tối ưu tìm kiếm</h3>
+
+<p>
+
+Sử dụng phương thức:
+
+</p>
+
+<pre>
+Array.filter()
+</pre>
+
+<p>
+
+để lọc các sản phẩm phù hợp.
+
+Độ phức tạp O(n), phù hợp với danh sách sản phẩm nhỏ.
+
+</p>
+
+</section>
+
+</main>
+
+<footer>
+
+<p>
+
+© 2026 - Bài thực hành 1
+
+HTML | CSS | JavaScript
+
+</p>
+
+</footer>
+
+</body>
+</html>

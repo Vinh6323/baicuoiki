@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trả lời lý thuyết</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+<header>
+
+    <h1>TRẢ LỜI PHẦN LÝ THUYẾT</h1>
+
+</header>
+
+<nav>
+
+    <ul>
+
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="lythuyet.html">Lý thuyết</a></li>
+        <li><a href="baitap1.html">Bài 1</a></li>
+        <li><a href="baitap2.html">Bài 2</a></li>
+        <li><a href="baitap3.html">Bài 3</a></li>
+        <li><a href="baitap18.html">Bài tập 18</a></li>
+        <li><a href="baitap19.html">Bài tập 19</a></li>
+        <li><a href="diemdanh.html">Điểm danh</a></li>
+
+    </ul>
+
+</nav>
+
+<main class="container">
+
+<section class="card">
+
+<h2>Câu 1</h2>
+
+<h3>Phân biệt position: relative và position: absolute</h3>
+
+<p>
+
+<strong>position: relative</strong> dùng để định vị phần tử
+dựa trên vị trí ban đầu của chính nó.
+Khi sử dụng relative,
+phần tử vẫn chiếm không gian trong bố cục trang.
+
+</p>
+
+<pre>
+.box{
+    position:relative;
+    top:20px;
+    left:30px;
+}
+</pre>
+
+<p>
+
+Ví dụ sử dụng:
+
+</p>
+
+<ul>
+
+<li>Di chuyển icon.</li>
+
+<li>Định vị badge trên ảnh.</li>
+
+<li>Làm menu responsive.</li>
+
+</ul>
+
+<hr>
+
+<p>
+
+<strong>position: absolute</strong>
+định vị phần tử dựa vào phần tử cha gần nhất
+có position khác static.
+
+Phần tử sẽ không còn chiếm chỗ trong bố cục.
+
+</p>
+
+<pre>
+.parent{
+    position:relative;
+}
+
+.child{
+    position:absolute;
+    top:0;
+    right:0;
+}
+</pre>
+
+<p>
+
+Ví dụ sử dụng:
+
+</p>
+
+<ul>
+
+<li>Nút nổi.</li>
+
+<li>Popup.</li>
+
+<li>Tooltip.</li>
+
+<li>Thông báo số lượng giỏ hàng.</li>
+
+</ul>
+
+<h3>Responsive</h3>
+
+<p>
+
+Trong thiết kế responsive,
+absolute luôn nên đặt bên trong phần tử relative
+để tránh bị lệch trên điện thoại.
+
+</p>
+
+<h3>Deploy Hosting</h3>
+
+<p>
+
+Nếu sử dụng relative và absolute hợp lý,
+website sẽ hiển thị tốt trên Desktop,
+Tablet và Mobile sau khi deploy lên Hosting.
+
+</p>
+
+</section>
+
+<section class="card">
+
+<h2>Câu 2</h2>
+
+<h3>Quy trình đăng ký Domain và Hosting</h3>
+
+<ol>
+
+<li>Đăng ký tên miền.</li>
+
+<li>Mua Hosting.</li>
+
+<li>Trỏ DNS.</li>
+
+<li>Upload mã nguồn.</li>
+
+<li>Kiểm tra Website.</li>
+
+</ol>
+
+<h3>Vai trò DNS</h3>
+
+<p>
+
+DNS (Domain Name System)
+giúp chuyển đổi tên miền
+thành địa chỉ IP của máy chủ.
+
+</p>
+
+<p>
+
+Ví dụ:
+
+</p>
+
+<pre>
+
+www.mywebsite.com
+
+↓
+
+DNS
+
+↓
+
+192.168.xxx.xxx
+
+↓
+
+Hosting
+
+</pre>
+
+<h3>Công cụ Deploy miễn phí</h3>
+
+<ul>
+
+<li>GitHub Pages.</li>
+
+<li>Netlify.</li>
+
+<li>Vercel.</li>
+
+</ul>
+
+<h3>Rủi ro bảo mật</h3>
+
+<ul>
+
+<li>Không bật HTTPS.</li>
+
+<li>Cấu hình DNS sai.</li>
+
+<li>Lộ dữ liệu.</li>
+
+<li>Website bị giả mạo.</li>
+
+<li>Domain hết hạn.</li>
+
+</ul>
+
+</section>
+
+<section class="card">
+
+<h2>Câu 3</h2>
+
+<h3>So sánh var, let và const</h3>
+
+<table>
+
+<tr>
+
+<th>Đặc điểm</th>
+
+<th>var</th>
+
+<th>let</th>
+
+<th>const</th>
+
+</tr>
+
+<tr>
+
+<td>Scope</td>
+
+<td>Function</td>
+
+<td>Block</td>
+
+<td>Block</td>
+
+</tr>
+
+<tr>
+
+<td>Hoisting</td>
+
+<td>Có</td>
+
+<td>Có (TDZ)</td>
+
+<td>Có (TDZ)</td>
+
+</tr>
+
+<tr>
+
+<td>Thay đổi giá trị</td>
+
+<td>Có</td>
+
+<td>Có</td>
+
+<td>Không</td>
+
+</tr>
+
+</table>
+
+<h3>Ví dụ lỗi</h3>
+
+<pre>
+
+for(var i=0;i<3;i++){
+
+setTimeout(function(){
+
+console.log(i);
+
+},1000);
+
+}
+
+</pre>
+
+<p>
+
+Kết quả:
+
+</p>
+
+<pre>
+
+3
+
+3
+
+3
+
+</pre>
+
+<p>
+
+Nguyên nhân:
+
+var chỉ có phạm vi function.
+
+</p>
+
+<p>
+
+Khắc phục:
+
+</p>
+
+<pre>
+
+for(let i=0;i<3;i++){
+
+setTimeout(function(){
+
+console.log(i);
+
+},1000);
+
+}
+
+</pre>
+
+<p>
+
+Kết quả:
+
+</p>
+
+<pre>
+
+0
+
+1
+
+2
+
+</pre>
+
+<h3>Debug</h3>
+
+<ul>
+
+<li>Nhấn F12.</li>
+
+<li>Mở Chrome DevTools.</li>
+
+<li>Xem Console.</li>
+
+<li>Đặt Breakpoint.</li>
+
+<li>Kiểm tra biến.</li>
+
+</ul>
+
+</section>
+
+<section class="card">
+
+<h2>Câu 4</h2>
+
+<h3>Event Delegation</h3>
+
+<p>
+
+Event Delegation
+là kỹ thuật chỉ gắn một sự kiện
+cho phần tử cha,
+thay vì gắn cho từng phần tử con.
+
+</p>
+
+<h3>Ví dụ</h3>
+
+<pre>
+
+&lt;ul id="list"&gt;
+
+&lt;li&gt;Laptop&lt;/li&gt;
+
+&lt;li&gt;Chuột&lt;/li&gt;
+
+&lt;/ul&gt;
+
+</pre>
+
+<pre>
+
+document.getElementById("list")
+
+.addEventListener("click",function(e){
+
+if(e.target.tagName==="LI"){
+
+alert(e.target.innerText);
+
+}
+
+});
+
+</pre>
+
+<h3>Ứng dụng</h3>
+
+<ul>
+
+<li>Danh sách sản phẩm.</li>
+
+<li>Danh sách bình luận.</li>
+
+<li>Danh sách người dùng.</li>
+
+<li>Menu động.</li>
+
+</ul>
+
+<h3>Lợi ích</h3>
+
+<ul>
+
+<li>Giảm bộ nhớ.</li>
+
+<li>Tăng hiệu suất.</li>
+
+<li>Dễ bảo trì.</li>
+
+<li>Hoạt động với phần tử được thêm mới bằng JavaScript.</li>
+
+</ul>
+
+</section>
+
+</main>
+
+<footer>
+
+<p>
+
+© 2026 - Bài thi kết thúc học phần
+
+</p>
+
+</footer>
+
+</body>
+</html>

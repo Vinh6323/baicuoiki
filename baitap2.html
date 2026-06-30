@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 2 - Đăng ký người dùng</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/register.js" defer></script>
+
+</head>
+<body>
+
+<header>
+    <h1>BÀI THỰC HÀNH 2</h1>
+    <h2>Form đăng ký người dùng</h2>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="lythuyet.html">Lý thuyết</a></li>
+        <li><a href="baitap1.html">Bài 1</a></li>
+        <li><a href="baitap2.html" class="active">Bài 2</a></li>
+        <li><a href="baitap3.html">Bài 3</a></li>
+        <li><a href="baitap18.html">Bài tập 18</a></li>
+        <li><a href="baitap19.html">Bài tập 19</a></li>
+        <li><a href="diemdanh.html">Điểm danh</a></li>
+    </ul>
+</nav>
+
+<main class="container">
+
+<section class="card">
+
+    <h2>Đăng ký tài khoản</h2>
+
+    <p>
+        Vui lòng nhập đầy đủ thông tin bên dưới.
+        Hệ thống sẽ kiểm tra dữ liệu hợp lệ trước khi lưu vào LocalStorage.
+    </p>
+
+    <div class="form-container">
+
+        <form id="registerForm">
+
+            <div class="form-group">
+                <label for="fullname">Họ và tên</label>
+                <input type="text" id="fullname" placeholder="Nhập họ tên...">
+                <small class="error" id="nameError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="text" id="email" placeholder="example@gmail.com">
+                <small class="error" id="emailError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mật khẩu</label>
+                <input type="password" id="password" placeholder="Nhập mật khẩu...">
+                <small class="error" id="passwordError"></small>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="agree">
+                <label for="agree">Tôi đồng ý với điều khoản sử dụng</label>
+            </div>
+
+            <button type="submit" class="submit-btn">Đăng ký</button>
+
+            <p id="successMessage" class="success"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+<section class="card">
+
+    <h2>Yêu cầu chức năng</h2>
+
+    <ul>
+        <li>Validate email hợp lệ.</li>
+        <li>Mật khẩu ít nhất 8 ký tự, có chữ hoa, chữ thường và số.</li>
+        <li>Checkbox điều khoản bắt buộc chọn.</li>
+        <li>Lưu dữ liệu vào LocalStorage.</li>
+        <li>Hiển thị thông báo thành công.</li>
+    </ul>
+
+</section>
+<section class="card">
+
+    <h2>Giải thích logic xử lý</h2>
+
+    <h3>1. Xử lý sự kiện submit</h3>
+
+    <p>
+        Khi người dùng bấm nút đăng ký, JavaScript sẽ dùng
+        <code>event.preventDefault()</code>
+        để ngăn reload trang, sau đó kiểm tra dữ liệu.
+    </p>
+
+    <h3>2. Validate email</h3>
+
+    <p>
+        Email được kiểm tra bằng biểu thức chính quy (Regex)
+        để đảm bảo đúng định dạng:
+        <code>example@gmail.com</code>
+    </p>
+
+    <h3>3. Validate mật khẩu</h3>
+
+    <ul>
+        <li>Tối thiểu 8 ký tự</li>
+        <li>Có chữ hoa</li>
+        <li>Có chữ thường</li>
+        <li>Có số</li>
+    </ul>
+
+    <h3>4. Lưu LocalStorage</h3>
+
+    <p>
+        Nếu dữ liệu hợp lệ, hệ thống sẽ lưu thông tin người dùng
+        vào LocalStorage của trình duyệt.
+    </p>
+
+    <pre>
+localStorage.setItem("user", JSON.stringify(user));
+    </pre>
+
+    <h3>5. Bảo mật dữ liệu</h3>
+
+    <p>
+        Dữ liệu lưu trên LocalStorage chỉ mang tính demo,
+        không dùng cho hệ thống thật vì không mã hóa.
+    </p>
+
+</section>
+
+<section class="card">
+
+    <h2>Thông tin đã lưu (LocalStorage)</h2>
+
+    <div class="storage-box">
+
+        <h3>Dữ liệu người dùng</h3>
+
+        <p id="savedName">Họ tên: -</p>
+        <p id="savedEmail">Email: -</p>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <p>© 2026 - Bài thực hành 2 | Form đăng ký người dùng</p>
+
+</footer>
+
+</body>
+</html>

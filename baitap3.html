@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 3 - Countdown Timer</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/timer.js" defer></script>
+
+</head>
+<body>
+
+<header>
+    <h1>BÀI THỰC HÀNH 3</h1>
+    <h2>Countdown Timer 10 phút</h2>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li><a href="lythuyet.html">Lý thuyết</a></li>
+        <li><a href="baitap1.html">Bài 1</a></li>
+        <li><a href="baitap2.html">Bài 2</a></li>
+        <li><a href="baitap3.html" class="active">Bài 3</a></li>
+        <li><a href="baitap18.html">Bài tập 18</a></li>
+        <li><a href="baitap19.html">Bài tập 19</a></li>
+        <li><a href="diemdanh.html">Điểm danh</a></li>
+    </ul>
+</nav>
+
+<main class="container">
+
+<section class="card">
+
+    <div class="timer-container">
+
+        <h2 class="timer-title">Đồng hồ đếm ngược</h2>
+
+        <div id="timer" class="timer">10:00</div>
+
+        <div class="timer-buttons">
+
+            <button id="startBtn">Bắt đầu</button>
+            <button id="pauseBtn">Tạm dừng</button>
+            <button id="resetTimerBtn">Reset</button>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>Hết thời gian!</h2>
+
+        <p>Thời gian đã kết thúc.</p>
+
+        <button onclick="closeModal()">Đóng</button>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 - Countdown Timer</p>
+</footer>
+
+</body>
+</html>
